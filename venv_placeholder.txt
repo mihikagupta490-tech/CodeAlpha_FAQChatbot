@@ -1,0 +1,1 @@
+Virtual environment: create by running py -m venv venv. This placeholder ensures no generated environment files are committed.

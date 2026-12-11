@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>FAQ Assistant | College Information</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v4l-2 3h18l-2-3v-4a7 7 0 0 0-7-7Z"/><path d="M9 20h6"/></svg>
+        </div>
+        <div><strong>FAQ Assistant</strong><span>College Intelligence</span></div>
+      </div>
+
+      <div class="project-label">CODEALPHA INTERNSHIP PROJECT</div>
+
+      <button class="new-chat-btn" id="newChatBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        New Chat
+      </button>
+
+      <nav class="side-nav" aria-label="FAQ navigation">
+        <div class="nav-heading">
+          <span>Browse FAQs</span>
+          <button id="toggleCategories" type="button" aria-label="Toggle categories">−</button>
+        </div>
+        <div id="categoryList" class="category-list" aria-live="polite">
+          <div class="category-skeleton"></div>
+          <div class="category-skeleton"></div>
+          <div class="category-skeleton"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="side-action" id="aboutBtn" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>
+          About Project
+        </button>
+        <button class="side-action" id="clearChatBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 10v7M14 10v7"/></svg>
+          Clear Chat
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="status-pill"><span></span> Assistant online</div>
+      </header>
+
+      <section class="chat-column">
+        <div class="welcome" id="welcomeSection">
+          <div class="assistant-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v4l-2 3h18l-2-3v-4a7 7 0 0 0-7-7Z"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+          </div>
+          <h1>Hello! How can I help you today?</h1>
+          <p>Your college information assistant. Ask me anything about academics, campus facilities, examinations, and more.</p>
+        </div>
+
+        <div id="suggestions" class="suggestions" aria-label="Suggested questions">
+          <button class="suggestion-card" type="button" data-question="What are the admission requirements?"><span>01</span><strong>Admission requirements</strong><small>Eligibility and documents</small></button>
+          <button class="suggestion-card" type="button" data-question="How can I check my attendance?"><span>02</span><strong>Check attendance</strong><small>View attendance records</small></button>
+          <button class="suggestion-card" type="button" data-question="How does the examination process work?"><span>03</span><strong>Examination process</strong><small>Tests and assessments</small></button>
+          <button class="suggestion-card" type="button" data-question="Are internships available?"><span>04</span><strong>Internship opportunities</strong><small>Training and placement</small></button>
+          <button class="suggestion-card" type="button" data-question="How can I apply for a scholarship?"><span>05</span><strong>Apply for scholarship</strong><small>Financial assistance</small></button>
+          <button class="suggestion-card" type="button" data-question="What facilities are available on campus?"><span>06</span><strong>Campus facilities</strong><small>Services and amenities</small></button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Chat messages"></div>
+
+        <div class="composer-wrap">
+          <form class="composer" id="chatForm">
+            <input id="questionInput" name="question" type="text" maxlength="500" autocomplete="off" placeholder="Ask me anything about college..." aria-label="Your question">
+            <button id="sendBtn" type="submit" aria-label="Send message">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></svg>
+            </button>
+          </form>
+          <div class="composer-meta">
+            <span>Powered by NLP • TF-IDF • Cosine Similarity</span>
+            <span>CodeAlpha Internship | Task 2</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="faqModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <section class="faq-modal">
+      <header><div><span id="modalEyebrow">FAQ Library</span><h2 id="modalTitle">Browse questions</h2></div><button id="closeModal" type="button" aria-label="Close">×</button></header>
+      <div id="modalContent" class="modal-content"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+    <section class="faq-modal about-modal">
+      <header><div><span>Project Information</span><h2 id="aboutTitle">About FAQ Assistant</h2></div><button id="closeAboutModal" type="button" aria-label="Close">×</button></header>
+      <div class="about-content">
+        <p>A local, privacy-friendly NLP chatbot developed for <strong>CodeAlpha Internship Task 2</strong>.</p>
+        <div class="tech-grid"><span>Flask</span><span>NLTK</span><span>Scikit-learn</span><span>TF-IDF</span></div>
+        <p class="sample-note"><strong>Sample information notice:</strong> College policies vary. Confirm official schedules, fees, eligibility, and procedures with the institution.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>

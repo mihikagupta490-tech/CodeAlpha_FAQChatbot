@@ -1,0 +1,40 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+*.coverage
+htmlcov/
+
+# Environment and secret files
+.env
+.env.*
+*.pem
+*.key
+
+# Logs and temporary verification artifacts
+*.log
+*.out
+*.err
+server-*.txt
+server-output.txt
+server-error.txt
+server-pid.txt
+test-output*.txt
+test-error.txt
+test-exit.txt
+pip-install.log
+pip-install.err
+
+# IDE and editor state
+.vscode/
+.idea/
+*.code-workspace
+
+# OS-generated files
+.DS_Store
+Thumbs.db
